@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import pandas as pd
 import pyarrow.parquet as pq
@@ -37,7 +36,5 @@ for filename in ["train.parquet", "eval.parquet"]:
     )
 
     sample.to_excel(output_file, index=False)
-
-    print("\n样本已保存：", output_file)
 
 print("\n数据读取完成！")
