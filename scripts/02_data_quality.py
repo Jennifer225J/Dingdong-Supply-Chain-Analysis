@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import pandas as pd
 import numpy as np
@@ -222,5 +221,4 @@ with pd.ExcelWriter(
         index=False
     )
 
-print("\n全部数据检查完成！")
 print("报告保存位置：", output_path)
