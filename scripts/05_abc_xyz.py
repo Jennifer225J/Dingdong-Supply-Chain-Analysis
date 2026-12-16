@@ -9,7 +9,6 @@ ABC_A, ABC_B = 0.80, 0.95
 XYZ_X, XYZ_Y = 0.50, 1.00
 PARETO = 0.80
 
-
 def classify_abc(t):
     t = t.sort_values(['total_sales', 'product_id'], ascending=[False, True]).reset_index(drop=True).copy()
     total = t['total_sales'].sum()
