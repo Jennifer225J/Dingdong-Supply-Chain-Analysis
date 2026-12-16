@@ -158,4 +158,3 @@ with pd.ExcelWriter(OUT/'stockout_diagnosis.xlsx',engine='openpyxl') as writer:
         keys=DIMS[name]
         t.sort_values('incident_excess_hours',ascending=False)[keys+inc_cols].to_excel(writer,sheet_name=f'异常_{cn}',index=False)
         t.sort_values('weekend_excess_hours',ascending=False)[keys+wk_cols].to_excel(writer,sheet_name=f'周末_{cn}',index=False)
-
