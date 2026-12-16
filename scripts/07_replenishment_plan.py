@@ -1,6 +1,3 @@
-"""Step 08: build review queues from the actual Step 06/07 workbooks.
-No inventory or purchasing parameters are imputed. Run from any directory.
-"""
 from pathlib import Path
 import argparse
 import numpy as np
