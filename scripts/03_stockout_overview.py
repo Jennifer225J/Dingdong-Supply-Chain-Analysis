@@ -1,15 +1,12 @@
-
 from pathlib import Path
 import pandas as pd
 
-# 1. 设置文件路径
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUTPUT = ROOT / "outputs"
 
 OUTPUT.mkdir(exist_ok=True)
 
-# 2. 读取历史业务数据
 columns = [
     "dt",
     "sale_amount",
@@ -36,7 +33,6 @@ df["full_stockout_flag"] = (
     df["stock_hour6_22_cnt"] == 16
 ).astype(int)
 
-# 4. 计算总体经营KPI
 total_records = len(df)
 total_hours = total_records * 16
 
@@ -82,7 +78,6 @@ overview = pd.DataFrame({
 
 overview["数值"] = overview["数值"].round(4)
 
-# 5. 定义分组统计函数
 def summarize(data, group_col):
 
     result = data.groupby(
@@ -120,14 +115,10 @@ def summarize(data, group_col):
 
     return result
 
-# 6. 每日经营趋势
 daily = summarize(df, "dt")
-
 daily = daily.sort_values("dt")
 
-# 7. 星期维度分析
 weekday = summarize(df, "weekday")
-
 weekday_names = {
     0: "星期一",
     1: "星期二",
@@ -142,7 +133,6 @@ weekday["weekday_name"] = (
     weekday["weekday"].map(weekday_names)
 )
 
-# 8. 缺货时长分布
 distribution = (
     df["stock_hour6_22_cnt"]
     .value_counts()
@@ -155,12 +145,10 @@ distribution["record_share"] = (
     distribution["records"] / total_records
 )
 
-# 9. 识别缺货率最高的10天
 top10 = daily.nlargest(
     10, "stockout_rate"
 )
 
-# 10. 输出分析结果
 overview.to_csv(
     OUTPUT / "stockout_overview.csv",
     index=False,
@@ -185,7 +173,6 @@ distribution.to_csv(
     encoding="utf-8-sig"
 )
 
-# 11. 生成Excel分析报告
 with pd.ExcelWriter(
     OUTPUT / "stockout_analysis.xlsx",
     engine="openpyxl"
@@ -211,7 +198,6 @@ with pd.ExcelWriter(
         writer, sheet_name="缺货最高10天", index=False
     )
 
-# 12. 打印核心分析结果
 print("\n===== 总体经营概况 =====")
 print(overview.to_string(index=False))
 
@@ -234,4 +220,4 @@ print(
     ].to_string(index=False)
 )
 
-print("\n分析完成，结果已保存至 outputs")
+print("\n分析完成，结果保存至 outputs")
